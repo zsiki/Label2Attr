@@ -24,8 +24,8 @@
 
 import os
 
-from PyQt5 import uic
-from PyQt5 import QtWidgets
+from qgis.PyQt import uic
+from qgis.PyQt import QtWidgets
 from qgis.core import QgsMapLayerProxyModel, QgsProject
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(

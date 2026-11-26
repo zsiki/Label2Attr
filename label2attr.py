@@ -23,9 +23,9 @@
 """
 import os.path
 
-from PyQt5.QtCore import QSettings, QTranslator, qVersion, QCoreApplication
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QAction, QMessageBox
+from qgis.PyQt.QtCore import QSettings, QTranslator, qVersion, QCoreApplication
+from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtWidgets import QAction, QMessageBox
 
 from qgis.core import QgsProject
 
@@ -137,7 +137,7 @@ class Label2Attr:
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # store parameters
@@ -152,7 +152,7 @@ class Label2Attr:
                 proj.setDirty(True)
             self. tolerance = float(self.dlg.ToleranceEdit.text())
             if proj.readEntry("Label2Attr", "tolerance", None) != self.tolerance:
-                proj.writeEntry("Label2Attr", "tolerance", self.tolerance)
+                proj.writeEntryDouble("Label2Attr", "tolerance", self.tolerance)
                 proj.setDirty(True)
             self.targetLayer = self.dlg.TargetLayerCombo.currentText()
             if proj.readEntry("Label2Attr", "targetLayer", None) != self.targetLayer:

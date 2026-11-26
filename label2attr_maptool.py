@@ -26,9 +26,9 @@ from qgis.gui import QgsMapTool
 from qgis.core import QgsMapToPixel, QgsFeatureRequest, QgsSpatialIndex, \
     QgsRectangle, QgsDistanceArea, QgsProject, QgsFeature
 
-from PyQt5.QtGui import QCursor
-from PyQt5.QtWidgets import QMessageBox
-from PyQt5.QtCore import Qt
+from qgis.PyQt.QtGui import QCursor
+from qgis.PyQt.QtWidgets import QMessageBox
+from qgis.PyQt.QtCore import Qt
 
 class Label2AttrMapTool(QgsMapTool):
     """ class for tool button """
@@ -36,7 +36,7 @@ class Label2AttrMapTool(QgsMapTool):
 
         super(Label2AttrMapTool, self).__init__(plugin.canvas)
         #self.canvas = plugin.canvas
-        self.cursor = QCursor(Qt.CrossCursor)
+        self.cursor = QCursor(Qt.CursorShape.CrossCursor)
         self.plugin = plugin
 
     def activate(self):
