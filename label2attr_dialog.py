@@ -26,7 +26,7 @@ import os
 
 from qgis.PyQt import uic
 from qgis.PyQt import QtWidgets
-from qgis.core import QgsMapLayerProxyModel, QgsProject
+from qgis.core import QgsMapLayerProxyModel, QgsProject, QgsVectorLayer
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'label2attr_dialog_base.ui'))
@@ -76,19 +76,19 @@ class Label2AttrDialog(QtWidgets.QDialog, FORM_CLASS):
 
     def setPCols(self):
         """ set point attribute list if layer changed """
-        l = self.LabelLayerCombo.currentLayer()
-        try:
-            self.LabelColumnCombo.setLayer(l)
-        except:
-            pass
+        lay = self.LabelLayerCombo.currentLayer()
+        if isinstance(lay, QgsVectorLayer) and lay.isValid():
+            self.LabelColumnCombo.setLayer(lay)
+        else:
+            self.LabelColumnCombo.setLayer(None)
 
     def setTCols(self):
         """set point attribute list if layer changed """
-        l = self.TargetLayerCombo.currentLayer()
-        try:
-            self.TargetColumnCombo.setLayer(l)
-        except:
-            pass
+        lay = self.TargetLayerCombo.currentLayer()
+        if isinstance(lay, QgsVectorLayer) and lay.isValid():
+            self.TargetColumnCombo.setLayer(lay)
+        else:
+            self.TargetColumnCombo.setLayer(None)
 
     def ok(self):
         """ check widgets """
