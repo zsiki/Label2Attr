@@ -53,7 +53,7 @@ class Label2AttrDialog(QtWidgets.QDialog, FORM_CLASS):
         """ initialize dialog widgets """
 
         # filter point layers
-        self.LabelLayerCombo.setFilters(QgsMapLayerProxyModel.PointLayer)
+        self.LabelLayerCombo.setFilters(QgsMapLayerProxyModel.Filter.PointLayer)
         self.LabelLayerCombo.setExceptedLayerList(self.invisibleLayers())
         # set defaults from project variables
         proj = QgsProject.instance()
@@ -63,7 +63,7 @@ class Label2AttrDialog(QtWidgets.QDialog, FORM_CLASS):
         self.plugin.labelColumn = proj.readEntry("Label2Attr", "labelColumn", None)[0]
         index = self.LabelColumnCombo.findText(self.plugin.labelColumn)
         self.LabelColumnCombo.setCurrentIndex(index)
-        self.TargetLayerCombo.setFilters(QgsMapLayerProxyModel.HasGeometry)
+        self.TargetLayerCombo.setFilters(QgsMapLayerProxyModel.Filter.HasGeometry)
         self.TargetLayerCombo.setExceptedLayerList(self.invisibleLayers())
         self.plugin.targetLayer = proj.readEntry("Label2Attr", "targetLayer", None)[0]
         index = self.TargetLayerCombo.findText(self.plugin.targetLayer)
